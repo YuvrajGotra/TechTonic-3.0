@@ -1,0 +1,207 @@
+:root {
+  color-scheme: light;
+  --bg: #e9edf0;
+  --surface: #ffffff;
+  --text: #1c2733;
+  --line: #a9b4be;
+  --error: #b3261e;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #17202a;
+  --surface: #222e3a;
+  --text: #edf1f5;
+  --line: #506070;
+  --error: #ffaaa3;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.5 "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+main {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+button, textarea {
+  font: inherit;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+button {
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  padding: 0.6rem;
+  resize: vertical;
+}
+
+fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+legend { margin-bottom: 0.25rem; }
+
+#error {
+  min-height: 1.5em;
+  margin: 0.25rem 0;
+  color: var(--error);
+}
+
+#notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.note {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 11rem;
+  padding: 1rem;
+  color: #1c2733;
+  box-shadow: 2px 4px 8px rgb(0 0 0 / 0.2);
+}
+
+.note p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.note button {
+  align-self: flex-end;
+  color: inherit;
+  background: transparent;
+  border-color: currentColor;
+}
+
+.yellow { background: #ffe97a; }
+.pink   { background: #ffc2d4; }
+.green  { background: #bfeaa8; }
+.blue   { background: #b5ddff; }
+
+:focus-visible { outline: 3px solid #3b82f6; outline-offset: 2px; }
+
+body {
+  font-family: "Nunito Sans", "Segoe UI", sans-serif;
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 22px 22px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+h1, textarea, .note p { font-family: "Kalam", "Segoe Print", cursive; }
+h1 { font-size: 2.4rem; margin: 0; }
+
+form {
+  background: var(--surface);
+  padding: 1.25rem;
+  border-radius: 6px 14px 8px 12px;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+}
+
+textarea { font-size: 1.15rem; margin-top: 0.25rem; }
+
+button { transition: transform 0.15s, background-color 0.3s; }
+button:hover { transform: translateY(-2px); }
+button:active { transform: translateY(1px); }
+
+form button[type="submit"] {
+  background: var(--text);
+  color: var(--surface);
+  font-weight: 700;
+}
+
+fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+input[name="color"] {
+  appearance: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin: 0;
+  border-radius: 50%;
+  border: 1px solid rgb(0 0 0 / 0.3);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+input[value="yellow"] { background: #ffe97a; }
+input[value="pink"]   { background: #ffc2d4; }
+input[value="green"]  { background: #bfeaa8; }
+input[value="blue"]   { background: #b5ddff; }
+input[name="color"]:checked {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text);
+}
+
+#notes { gap: 1.75rem; }
+
+.note {
+  position: relative;
+  padding: 1.5rem 1rem 0.75rem;
+  border-radius: 2px 2px 18px 3px;
+  transform: rotate(var(--tilt));
+  transition: transform 0.2s, box-shadow 0.2s, opacity 0.25s;
+}
+
+.note::before {
+  content: "";
+  position: absolute;
+  top: -0.6rem;
+  left: 50%;
+  width: 4.5rem;
+  height: 1.3rem;
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.note p { font-size: 1.2rem; }
+.note:hover { transform: rotate(0deg) translateY(-4px); box-shadow: 4px 10px 18px rgb(0 0 0 / 0.25); }
+.note button { border: 0; text-decoration: underline; cursor: pointer; }
+
+.note.entering { animation: stick 0.35s ease-out; }
+.note.leaving { opacity: 0; transform: translateY(2rem) rotate(8deg); }
+
+@keyframes stick {
+  from { opacity: 0; transform: translateY(-1.5rem) scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
